@@ -133,7 +133,7 @@ export function makePalettePress(config, ctx) {
     const name = String(rec.name || '').trim();
     if (!name) return { ok: false, error: 'Enter a brand name.' };
     if (Number(kitLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Brand kit limit reached for this month (up to ' + kitLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Brand kit limit reached for this month (up to ' + kitLimit.max + '). Pro removes the limit.' };
     }
     const swatches = palette(rec.seed, rec.mode);
     const pair = typePair(rec.tone, rec.industry);
@@ -177,7 +177,7 @@ export function makePalettePress(config, ctx) {
       return { ok: true, data: mockVoice() };
     }
     if (!ctx.pro.isPro() && !aiLimit.canUse()) {
-      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + ' generations). Pro removes the limit.' };
     }
     const key = (ctx.settings && ctx.settings.getKey()) || '';
     const r = await ctx.gemini.extract(input, { apiKey: key, provider: 'gemini' });
@@ -317,7 +317,7 @@ export function makePalettePress(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Brand kits</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($22) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($22)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>New brand kit</h3>' +
